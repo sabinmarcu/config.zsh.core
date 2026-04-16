@@ -4,3 +4,8 @@ if command -v pacman &> /dev/null; then
   ZDS=$0 debug Detected Arch Linux
   import tools.essentials.linux.arch
 fi
+
+if command -v apt &> /dev/null; then
+  ZDS=$0 debug Detected Debian Linux
+  import tools.essentials.linux.debian
+fi

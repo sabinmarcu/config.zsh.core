@@ -24,6 +24,10 @@ function _rpm_ostree_install {
 }
 
 function _linux_install {
+  if command -v brew; then
+    _brew_install $@
+    return 0
+  fi
   if command -v rpm-ostree; then
     _rpm_ostree_install $@
     return 0
