@@ -18,6 +18,7 @@ tools+=(
   luajit luajit
   gum gum
   sad sad
+  atuin atuin
 )
 
 if command -v pacman &> /dev/null; then

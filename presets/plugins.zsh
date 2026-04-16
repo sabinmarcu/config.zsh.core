@@ -22,6 +22,7 @@ plugins+=(
   "sabinmarcu/dvm.zsh"
   "sabinmarcu/cterm.zsh"
   "sabinmarcu/xenv.zsh"
+  "atuinsh/atuin"
 )
 
 if command -v pacman &> /dev/null; then
