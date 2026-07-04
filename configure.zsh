@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-local $XDG_CUSTOM_HOME=${XDG_CUSTOM_HOME:-"$HOME/.config"}
+local XDG_CUSTOM_HOME=${XDG_CUSTOM_HOME:-"$HOME/.config"}
 export ZSH_CUSTOM=${ZSH_CUSTOM:-"$XDG_CUSTOM_HOME/zsh"}
 local ZSH_RC="$HOME/.zshrc"
 

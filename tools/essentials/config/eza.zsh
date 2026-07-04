@@ -29,5 +29,5 @@ alias lxa='lx -@'
 alias lt='ls -T --git-ignore'
 alias tree='lt'    
 
-alias lla="$original --color"
+alias lla="$(command -v ls) --color"
 alias lll="lla -al"

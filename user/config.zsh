@@ -142,7 +142,7 @@ function configStatus {
       local branch=$(git rev-parse --abbrev-ref HEAD)
       local commits=$(git rev-list --left-right --count origin/${branch}...${branch} 2>&1 | awk '{for(i=1;i<=NF;i++) t+=$i; print t; t=0}' | sed 's/\s+//g')
       ZDS=$ds debug "Config $key (branch: $branch), $commits commits out of sync"
-      if ! [[ $commmits == "" ]]; then
+      if ! [[ $commits == "" ]]; then
         if ! [ $commits -eq 0 ]; then
           ZDS=$ds debug "Adding $key to sync list"
           notsync+=(

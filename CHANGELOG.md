@@ -7,19 +7,25 @@ The format is inspired by Keep a Changelog and Semantic Versioning.
 ## Unreleased
 
 ### Added
-- 
+- None.
 
 ### Changed
-- 
+- Added compinit initialization guards to avoid duplicate initialization paths.
 
 ### Fixed
-- 
+- Fixed invalid local declaration syntax in [configure.zsh](configure.zsh).
+- Fixed install flow command checks and clone fallback handling in [install.zsh](install.zsh).
+- Fixed local override loader to check expanded path in [config/local/loadLocalConfig.zsh](config/local/loadLocalConfig.zsh).
+- Fixed tmux session-manager path update typo in [config/post/t.zsh](config/post/t.zsh).
+- Fixed repository sync status variable typo in [user/config.zsh](user/config.zsh).
+- Fixed shwordsplit option restoration check in [tools/antidote.zsh](tools/antidote.zsh).
+- Fixed eza compatibility alias to use resolved ls binary in [tools/essentials/config/eza.zsh](tools/essentials/config/eza.zsh).
 
 ### Removed
-- 
+- None.
 
 ### Security
-- 
+- None.
 
 ## 0.1.0 - 2026-07-04
 

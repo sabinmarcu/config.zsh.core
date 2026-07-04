@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-local $XDG_CUSTOM_HOME=${XDG_CUSTOM_HOME:-"$HOME/.config"}
+local XDG_CUSTOM_HOME=${XDG_CUSTOM_HOME:-"$HOME/.config"}
 export ZSH_CUSTOM=${ZSH_CUSTOM:-"$XDG_CUSTOM_HOME/zsh"}
 local ZSH_RC="$HOME/.zshrc"
 local ZSH_CUSTOM_REPO="sabinmarcu/config.zsh"
@@ -27,18 +27,19 @@ if [ -d $ZSH_CUSTOM ]; then
   mv $ZSH_CUSTOM $ZSH_CUSTOM.old
 fi
 
-if [ $(command -v git) ]; then
+if command -v git &> /dev/null; then
   echo $(info "Installing with git (ssh)")
-  if [ $(git clone $ZSH_CUSTOM_REPO_SSH_URL $ZSH_CUSTOM)]; then
+  if git clone $ZSH_CUSTOM_REPO_SSH_URL $ZSH_CUSTOM; then
     echo $(success "Installation Successful")
   else
+    echo $(warn "SSH clone failed. Trying HTTPS")
     git clone $ZSH_CUSTOM_REPO_HTTPS_URL $ZSH_CUSTOM
   fi
 else 
-  if [ $(command -v curl) ]; then 
-    sh -c "$(curl -OL $ZSH_CUSTOM_REPO_ARCHIVE_URL)"
+  if command -v curl &> /dev/null; then 
+    curl -LO $ZSH_CUSTOM_REPO_ARCHIVE_URL
   else
-    sh -c "$(wget $ZSH_CUSTOM_REPO_ARCHIVE_URL)"
+    wget $ZSH_CUSTOM_REPO_ARCHIVE_URL
   fi
   unzip master.zip
   mv zshrc-master $ZSH_CUSTOM

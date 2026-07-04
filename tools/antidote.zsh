@@ -45,13 +45,13 @@ function _runPlugins {
     ZDS=$ds debug Removing old plugins
     echo "" > $ZSH_PLUGINS_SRC
     local shWordSplit=$(setopt | grep shwordsplit)
-    if ! [ -z shWordSplit ]; then
+    if ! [ -z "$shWordSplit" ]; then
       setopt noshwordsplit
     fi
     for plugin in $plugins; do 
       echo $plugin >> $ZSH_PLUGINS_SRC
     done
-    if ! [ -z shWordSplit ]; then
+    if ! [ -z "$shWordSplit" ]; then
       setopt shwordsplit
     fi
     

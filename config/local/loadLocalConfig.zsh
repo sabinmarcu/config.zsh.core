@@ -5,7 +5,7 @@ function loadLocalConfig {
 
   ZDS=$ds debug "Looking for local configs (prefix: '$pre')"
   local localConfig="$HOME/${pre}.zshrc.local"
-  if [[ -e localConfig ]] &> /dev/null; then
+  if [[ -e $localConfig ]]; then
     ZDS=$ds debug "Found main local config ($localConfig), loading now"
     source $localConfig
   fi
