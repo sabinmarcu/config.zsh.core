@@ -1,0 +1,153 @@
+# config.zsh
+
+A modular Zsh configuration framework with a clear load pipeline, OS-aware tooling setup, plugin management via Antidote, and user/local override layers.
+
+The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
+
+## What This Repo Does
+
+- Boots Zsh from a single entrypoint with predictable module loading.
+- Separates core framework, defaults, tool/plugin orchestration, and user custom functions.
+- Supports first-run/update provisioning using `ZSH_CUSTOM_UPDATE=true`.
+- Supports host-local overrides using `~/.zshrc.local` and prefixed variants.
+
+## Documentation Index
+
+- User guide: [README.md](README.md)
+- Architecture deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Operations and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md)
+- Agent guidance: [AGENTS.md](AGENTS.md)
+- Agent implementation playbook: [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
+
+## Quick Start
+
+### If this repo already exists at `~/.config/zsh`
+
+```zsh
+mv ~/.zshrc ~/.zshrc.old 2>/dev/null
+ln -s ~/.config/zsh/init.zsh ~/.zshrc
+ZSH_CUSTOM_UPDATE=true zsh
+```
+
+### If installing fresh from GitHub
+
+Use [install.zsh](install.zsh):
+
+```zsh
+zsh install.zsh
+```
+
+Or if you only want to relink and run first update, use [configure.zsh](configure.zsh):
+
+```zsh
+zsh configure.zsh
+```
+
+## Startup Flow
+
+The runtime load order is defined in [init.zsh](init.zsh):
+
+1. Set `ZSH_CUSTOM` to repo path.
+2. Load core bootstrap via [core/init.zsh](core/init.zsh).
+3. Initialize `plugins=()` and `tools=()` registries.
+4. Import `config.pre.*` hooks.
+5. Import `config.local.pre` local pre-hooks.
+6. Import [tools/init.zsh](tools/init.zsh).
+7. Import [config/init.zsh](config/init.zsh).
+8. Import `config.local.post` local post-hooks.
+9. Run `_runPlugins` (plugin bundle compile/load).
+10. Run `_runTools` (ensure/install/configure tools).
+11. Import `config.post.*` hooks.
+12. Import `user.*` scripts.
+13. Cleanup temporary bootstrap functions and symbols.
+
+## Repository Layout
+
+- [init.zsh](init.zsh): Main entrypoint.
+- [core](core): Framework internals.
+- [config](config): Shell defaults, aliases, prompt, pre/post hooks.
+- [tools](tools): Tool and plugin orchestration.
+- [presets](presets): Tool/plugin registries and grouped presets.
+- [user](user): Personal user commands/functions/aliases.
+
+### Core Responsibilities
+
+- [core/bootstrap/import.zsh](core/bootstrap/import.zsh): `import` and wildcard module resolution.
+- [core/bootstrap/debug.zsh](core/bootstrap/debug.zsh): scoped debug logging.
+- [core/bootstrap/cleanup.zsh](core/bootstrap/cleanup.zsh): unload helper funcs/symbols after init.
+- [core/constants](core/constants): env/platform/style constants.
+- [core/utils](core/utils): style, compinit, install/update/path helpers.
+
+### Tooling Responsibilities
+
+- [tools/antidote.zsh](tools/antidote.zsh): plugin manager setup and plugin bundle generation.
+- [tools/essentials/init.zsh](tools/essentials/init.zsh): tools ensure/install/config loop.
+- [tools/essentials/linux](tools/essentials/linux) and [tools/essentials/macos](tools/essentials/macos): OS bootstrap.
+- [tools/essentials/config](tools/essentials/config): per-tool shell config snippets.
+
+## Customization
+
+### 1) Local machine overrides (recommended)
+
+Loaded by [config/local/loadLocalConfig.zsh](config/local/loadLocalConfig.zsh):
+
+- `~/.zshrc.local`
+- `~/.pre.zshrc.local`, and matching `.pre.zshrc*.local`
+- `~/.post.zshrc.local`, and matching `.post.zshrc*.local`
+
+Use this for host-specific tokens, paths, and private aliases.
+
+### 2) Plugin list
+
+Edit [presets/plugins.zsh](presets/plugins.zsh). The list is consumed by [tools/antidote.zsh](tools/antidote.zsh).
+
+### 3) Tool list
+
+Edit [presets/tools.zsh](presets/tools.zsh). Runtime checks and installs are handled by [tools/essentials/init.zsh](tools/essentials/init.zsh).
+
+### 4) Personal commands
+
+Add scripts under [user](user). They load late via `import "user.*"`.
+
+## Update and Provisioning Modes
+
+`shouldUpdate` is defined in [core/utils/update.zsh](core/utils/update.zsh).
+
+When `ZSH_CUSTOM_UPDATE=true`:
+
+- Plugin bundle sources are regenerated and compiled.
+- Missing tools from presets are installed through `omninstall`.
+
+Run manually:
+
+```zsh
+ZSH_CUSTOM_UPDATE=true zsh
+```
+
+## Debugging
+
+Enable all debug logs:
+
+```zsh
+ZSH_DEBUG=true zsh
+```
+
+Scope debug to a prefix (example):
+
+```zsh
+ZSH_DEBUG='tools:' zsh
+```
+
+## Validation
+
+Syntax-check all Zsh files:
+
+```zsh
+rg --files -g '*.zsh' | while read -r f; do zsh -n "$f" || echo "SYNTAX_ERROR $f"; done
+```
+
+## Notes
+
+- Most bootstrap helper functions are removed after startup by cleanup logic.
+- Keep modules small and import-driven.
+- Prefer adding machine-specific behavior in local files instead of committing it into shared defaults.
