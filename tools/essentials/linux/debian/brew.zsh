@@ -8,6 +8,8 @@ fi
 
 if ! command -v brew &> /dev/null; then
   zds=$0 debug Setting up brew shell integration
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+  local BREW_BIN_PATH="/home/linuxbrew/.linuxbrew/bin"
+  export PATH="$PATH:$BREW_BIN_PATH"
+  eval "$($BREW_BIN_PATH/brew shellenv zsh)"
 fi
 
