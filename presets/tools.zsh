@@ -1,5 +1,4 @@
 tools+=(
-  nvim neovim
   lazygit lazygit
   bat bat
   fzf fzf

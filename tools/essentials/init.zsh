@@ -24,7 +24,7 @@ function _runTools {
         omninstall $package
       fi
     fi
-    if config=$(resolve "tools.essentials.config.${tool}"); then
+    if command -v $tool &> /dev/null && config=$(resolve "tools.essentials.config.${tool}"); then
       ZDS=$ds debug "Configuring $(style_text underlined -- $tool)"
       source $config
     fi
