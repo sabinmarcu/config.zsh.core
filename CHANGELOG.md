@@ -50,6 +50,30 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## f2048bb - 2026-07-04
+
+### Commit
+- fix(zsh): harden install and configure bootstrap flow
+
+### Added
+- Added archive-based installer fallback that supports both `main` and `master` branches in [install.zsh](install.zsh).
+- Added reusable helper functions for backup, fetch, clone, and first-run bootstrap orchestration in [install.zsh](install.zsh) and [configure.zsh](configure.zsh).
+
+### Changed
+- Made install/configure flows idempotent for existing `.zshrc` symlink targets in [install.zsh](install.zsh) and [configure.zsh](configure.zsh).
+- Switched first-run bootstrap checks to non-interactive validation execution in [install.zsh](install.zsh) and [configure.zsh](configure.zsh).
+- Tightened Linux package manager detection checks in [core/utils/install.zsh](core/utils/install.zsh).
+
+### Fixed
+- Fixed installer behavior for curl-piped usage by removing assumptions about local archive file names and extraction paths in [install.zsh](install.zsh).
+- Fixed unsafe backup behavior by preventing silent overwrite of existing `.old` backups in [install.zsh](install.zsh) and [configure.zsh](configure.zsh).
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## 4b0270b - 2026-07-04
 
 ### Commit
