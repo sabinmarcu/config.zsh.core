@@ -50,6 +50,31 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 4b0270b - 2026-07-04
+
+### Commit
+- feat(zsh): migrate neovim provisioning from bob to proto
+
+### Added
+- Added release skill documentation at [.github/skills/release-flow/SKILL.md](.github/skills/release-flow/SKILL.md).
+- Added `_prependPath` helper in [core/utils/path.zsh](core/utils/path.zsh).
+
+### Changed
+- Migrated Neovim provisioning from bob to proto in [config/pre/proto.zsh](config/pre/proto.zsh).
+- Added proto neovim plugin bootstrapping and install support in update mode in [config/pre/proto.zsh](config/pre/proto.zsh).
+- Updated tool setup to source tool config only when the tool binary exists in [tools/essentials/init.zsh](tools/essentials/init.zsh).
+
+### Fixed
+- Guarded gpg SSH agent setup behind `gpgconf` availability in [config/post/gpg.zsh](config/post/gpg.zsh).
+- Ensured post compinit fallback autoloads completions in [config/post/compinit.zsh](config/post/compinit.zsh).
+
+### Removed
+- Removed bob-based pre-boot Neovim path wiring by deleting [config/pre/bob.zsh](config/pre/bob.zsh).
+- Removed package-manager nvim provisioning entry from [presets/tools.zsh](presets/tools.zsh).
+
+### Security
+- None.
+
 ## 21bfbbb - 2026-07-04
 
 ### Commit
