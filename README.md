@@ -17,6 +17,7 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 - User guide: [README.md](README.md)
 - Architecture deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Operations and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md)
+- Tools/plugins lifecycle: [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md)
 - Agent guidance: [AGENTS.md](AGENTS.md)
 - Agent implementation playbook: [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
 - Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -24,27 +25,20 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 
 ## Quick Start
 
-### If this repo already exists at `~/.config/zsh`
+For most users, use the fully commented base example and keep setup minimal:
+
+1. Copy [examples/basic-tools-presets.example.zsh](examples/basic-tools-presets.example.zsh) to `~/.zshrc`.
+2. Use [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md) for lifecycle-aware tools/plugins customization.
+3. Run first-time provisioning:
 
 ```zsh
-mv ~/.zshrc ~/.zshrc.old 2>/dev/null
-ln -s ~/.config/zsh/init.zsh ~/.zshrc
 ZSH_CUSTOM_UPDATE=true zsh
 ```
 
-### If installing fresh from GitHub
+Alternative install paths:
 
-Use [install.zsh](install.zsh):
-
-```zsh
-zsh install.zsh
-```
-
-Or if you only want to relink and run first update, use [configure.zsh](configure.zsh):
-
-```zsh
-zsh configure.zsh
-```
+- Fresh install from repo root: [install.zsh](install.zsh)
+- Relink/reconfigure existing clone: [configure.zsh](configure.zsh)
 
 ## Startup Flow
 
@@ -73,6 +67,19 @@ Module imports can resolve from multiple roots in this order:
 2. Otherwise: `ZSH_EXTERNAL_ROOT`, then `ZSH_EXTERNAL_PATHS` (colon-separated), then `ZSH_CUSTOM`
 
 This allows running a core repo with personal overlays in a separate repo while preserving the same import paths.
+
+### Quick Start
+
+Use [examples/external-pre-bootstrap.example.zsh](examples/external-pre-bootstrap.example.zsh) for the full, commented `~/.zshrc` overlay setup.
+
+Minimal root-aware setup:
+
+```zsh
+export ZSH_EXTERNAL_PRE_BOOTSTRAP="$HOME/.config/zsh_custom/pre-bootstrap.zsh"
+source "$HOME/.config/zsh/init.zsh"
+```
+
+For editor workflow, keep a multi-root workspace file outside this repo, for example at `~/Projects/zsh-core-personal.code-workspace`.
 
 ## Repository Layout
 
