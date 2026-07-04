@@ -50,6 +50,28 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 94bf0f9 - 2026-07-05
+
+### Commit
+- docs(zsh): clarify tools and plugin setup examples
+
+### Added
+- Added lifecycle guide at [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md) describing startup order and where to define tools/plugins overrides.
+- Added a direct array-based setup example at [examples/basic-tools-presets.example.zsh](examples/basic-tools-presets.example.zsh).
+- Added an external overlay bootstrap example at [examples/external-pre-bootstrap.example.zsh](examples/external-pre-bootstrap.example.zsh).
+
+### Changed
+- Updated [README.md](README.md) to reference the new root lifecycle guide and updated example-driven setup flow.
+
+### Fixed
+- None.
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## 0c6bbcb - 2026-07-05
 
 ### Commit
