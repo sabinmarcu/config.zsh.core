@@ -50,6 +50,28 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 0c6bbcb - 2026-07-05
+
+### Commit
+- feat(zsh): support external module overlays and bootstrap hook
+
+### Added
+- Added optional external pre-bootstrap sourcing via `ZSH_EXTERNAL_PRE_BOOTSTRAP` in [init.zsh](init.zsh).
+- Added multi-root module lookup support in [core/bootstrap/import.zsh](core/bootstrap/import.zsh).
+
+### Changed
+- Updated import resolution to support configurable root precedence using `ZSH_MODULE_ROOTS`, `ZSH_EXTERNAL_ROOT`, and `ZSH_EXTERNAL_PATHS` in [core/bootstrap/import.zsh](core/bootstrap/import.zsh).
+- Updated documentation for startup flow and external overlay behavior in [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Fixed
+- None.
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## f2048bb - 2026-07-04
 
 ### Commit
