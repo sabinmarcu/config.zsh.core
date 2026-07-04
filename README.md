@@ -10,6 +10,7 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 - Separates core framework, defaults, tool/plugin orchestration, and user custom functions.
 - Supports first-run/update provisioning using `ZSH_CUSTOM_UPDATE=true`.
 - Supports host-local overrides using `~/.zshrc.local` and prefixed variants.
+- Supports external module overlays through environment-configured module roots.
 
 ## Documentation Index
 
@@ -50,18 +51,28 @@ zsh configure.zsh
 The runtime load order is defined in [init.zsh](init.zsh):
 
 1. Set `ZSH_CUSTOM` to repo path.
-2. Load core bootstrap via [core/init.zsh](core/init.zsh).
-3. Initialize `plugins=()` and `tools=()` registries.
-4. Import `config.pre.*` hooks.
-5. Import `config.local.pre` local pre-hooks.
-6. Import [tools/init.zsh](tools/init.zsh).
-7. Import [config/init.zsh](config/init.zsh).
-8. Import `config.local.post` local post-hooks.
-9. Run `_runPlugins` (plugin bundle compile/load).
-10. Run `_runTools` (ensure/install/configure tools).
-11. Import `config.post.*` hooks.
-12. Import `user.*` scripts.
-13. Cleanup temporary bootstrap functions and symbols.
+2. Optionally source `ZSH_EXTERNAL_PRE_BOOTSTRAP` when provided.
+3. Load core bootstrap via [core/init.zsh](core/init.zsh).
+4. Initialize `plugins=()` and `tools=()` registries.
+5. Import `config.pre.*` hooks.
+6. Import `config.local.pre` local pre-hooks.
+7. Import [tools/init.zsh](tools/init.zsh).
+8. Import [config/init.zsh](config/init.zsh).
+9. Import `config.local.post` local post-hooks.
+10. Run `_runPlugins` (plugin bundle compile/load).
+11. Run `_runTools` (ensure/install/configure tools).
+12. Import `config.post.*` hooks.
+13. Import `user.*` scripts.
+14. Cleanup temporary bootstrap functions and symbols.
+
+## External Overlays
+
+Module imports can resolve from multiple roots in this order:
+
+1. `ZSH_MODULE_ROOTS` (colon-separated, explicit override)
+2. Otherwise: `ZSH_EXTERNAL_ROOT`, then `ZSH_EXTERNAL_PATHS` (colon-separated), then `ZSH_CUSTOM`
+
+This allows running a core repo with personal overlays in a separate repo while preserving the same import paths.
 
 ## Repository Layout
 

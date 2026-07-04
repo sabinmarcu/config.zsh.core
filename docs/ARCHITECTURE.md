@@ -13,7 +13,7 @@ Entrypoint: [init.zsh](../init.zsh)
 
 ## Load Graph
 
-1. Entrypoint sets `ZSH_CUSTOM` and imports [core/init.zsh](../core/init.zsh).
+1. Entrypoint sets `ZSH_CUSTOM` and optionally sources `ZSH_EXTERNAL_PRE_BOOTSTRAP`.
 2. Core loads bootstrap modules from [core/bootstrap](../core/bootstrap).
 3. Entrypoint initializes registries:
    - `plugins=()`
@@ -37,7 +37,10 @@ Implemented in [core/bootstrap/import.zsh](../core/bootstrap/import.zsh).
 
 Features:
 
-- Dot module resolution: `a.b.c -> $ZSH_CUSTOM/a/b/c`.
+- Dot module resolution: `a.b.c -> <root>/a/b/c`.
+- Supports multiple module roots via env vars:
+  - `ZSH_MODULE_ROOTS` (colon-separated, explicit root order)
+  - or fallback order: `ZSH_EXTERNAL_ROOT`, `ZSH_EXTERNAL_PATHS`, `ZSH_CUSTOM`
 - File resolution fallback order:
   1. exact file
   2. `.zsh` suffix

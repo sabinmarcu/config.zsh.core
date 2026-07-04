@@ -54,15 +54,53 @@ function _cleanupImportCache {
 }
 _cleanup _cleanupImportCache
 
+function module_roots {
+  local -a requestedRoots uniqueRoots
+
+  if [ ! -z "$ZSH_MODULE_ROOTS" ]; then
+    requestedRoots=("${(@s/:/)ZSH_MODULE_ROOTS}")
+  else
+    if [ ! -z "$ZSH_EXTERNAL_ROOT" ]; then
+      requestedRoots+=("$ZSH_EXTERNAL_ROOT")
+    fi
+    if [ ! -z "$ZSH_EXTERNAL_PATHS" ]; then
+      requestedRoots+=("${(@s/:/)ZSH_EXTERNAL_PATHS}")
+    fi
+    requestedRoots+=("$ZSH_CUSTOM")
+  fi
+
+  for root in $requestedRoots; do
+    if [ -n "$root" ] && ! (($uniqueRoots[(Ie)$root])); then
+      uniqueRoots+=("$root")
+    fi
+  done
+
+  if [ ${#uniqueRoots} -eq 0 ]; then
+    uniqueRoots+=("$ZSH_CUSTOM")
+  fi
+
+  echo "${(F)uniqueRoots}"
+}
+_cleanup module_roots
+
 function resolve {
   local request=$(echo $1 | sed 's/\./\//g')
-  local import="$ZSH_CUSTOM/$request"
-  if resolution=$(zsh_resolve "$import"); then
-    echo $resolution
-  else
-    return 1
+  local -a roots resolutions
+
+  roots=("${(@f)$(module_roots)}")
+  for root in $roots; do
+    local import="$root/$request"
+    if resolution=$(zsh_resolve "$import"); then
+      resolutions+=("${(@f)resolution}")
+    fi
+  done
+
+  if [ ${#resolutions} -gt 0 ]; then
+    echo "${(F)resolutions}"
+    return 0
   fi
-  return 0
+
+  return 1
 }
 _cleanup resolve
 

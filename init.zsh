@@ -12,6 +12,12 @@ local SCRIPT_PATH=$(cd -- "$(dirname -- "$(readlink -f "${SOURCE_PATH}" || ${SOU
 # export ZSH_DEBUG=true
 export ZSH_CUSTOM=$SCRIPT_PATH
 
+# Optional hook for external/bootstrap configuration.
+# Useful when running core from one repo and loading overlays from another.
+if [ ! -z "$ZSH_EXTERNAL_PRE_BOOTSTRAP" ] && [ -r "$ZSH_EXTERNAL_PRE_BOOTSTRAP" ]; then
+  source "$ZSH_EXTERNAL_PRE_BOOTSTRAP"
+fi
+
 source $ZSH_CUSTOM/core/init.zsh
 
 plugins=()
