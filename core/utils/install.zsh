@@ -24,19 +24,19 @@ function _rpm_ostree_install {
 }
 
 function _linux_install {
-  if command -v brew; then
+  if command -v brew &> /dev/null; then
     _brew_install $@
     return 0
   fi
-  if command -v rpm-ostree; then
+  if command -v rpm-ostree &> /dev/null; then
     _rpm_ostree_install $@
     return 0
   fi
-  if command -v apt-get; then
+  if command -v apt-get &> /dev/null; then
     _apt_get_install $@
     return 0
   fi
-  if command -v yay; then
+  if command -v yay &> /dev/null; then
     _yay_install $@
     return 0
   fi
