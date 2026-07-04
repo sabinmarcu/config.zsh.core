@@ -10,6 +10,8 @@ See also:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CHANGELOG.md](CHANGELOG.md)
 
 ## Architecture Contract
 

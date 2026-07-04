@@ -18,6 +18,8 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 - Operations and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - Agent guidance: [AGENTS.md](AGENTS.md)
 - Agent implementation playbook: [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
+- Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 ## Quick Start
 
