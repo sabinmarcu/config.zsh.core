@@ -2,9 +2,58 @@
 
 All notable changes to this repository should be documented in this file.
 
-The format is inspired by Keep a Changelog and Semantic Versioning.
+This changelog is commit-hash based, not version based.
+
+## Format Rules
+
+- Use commit hashes as section headers.
+- Record one changelog section per code or docs commit.
+- Do not create release-version sections.
+- Keep sections concise and action-oriented.
+
+## Entry Template
+
+## <commit-hash> - <YYYY-MM-DD>
+
+### Commit
+- <conventional commit title>
+
+### Added
+- None.
+
+### Changed
+- None.
+
+### Fixed
+- None.
+
+### Removed
+- None.
+
+### Security
+- None.
 
 ## Unreleased
+
+### Added
+- None.
+
+### Changed
+- None.
+
+### Fixed
+- None.
+
+### Removed
+- None.
+
+### Security
+- None.
+
+## 21bfbbb - 2026-07-04
+
+### Commit
+- fix(zsh): resolve startup and installer issues
 
 ### Added
 - None.
@@ -27,7 +76,10 @@ The format is inspired by Keep a Changelog and Semantic Versioning.
 ### Security
 - None.
 
-## 0.1.0 - 2026-07-04
+## 62b3e27 - 2026-07-04
+
+### Commit
+- docs: add contribution guide and changelog baseline
 
 ### Added
 - Initial documentation baseline:

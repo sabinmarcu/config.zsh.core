@@ -62,6 +62,18 @@ If behavior changes, update docs in the same change set:
 - Architecture or module boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Agent expectations: [AGENTS.md](AGENTS.md), [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
 
+## Commit And Changelog Policy
+
+- Use Conventional Commits for all commits.
+- Include scope when possible.
+- Changelog is commit-hash based, not release-version based.
+
+For code changes:
+
+1. Commit code changes first.
+2. Update [CHANGELOG.md](CHANGELOG.md) with the hash of that code commit.
+3. Commit the changelog update separately.
+
 ## Pull Request Checklist
 
 - Change is scoped and reversible.

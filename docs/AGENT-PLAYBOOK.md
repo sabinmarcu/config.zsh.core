@@ -80,3 +80,16 @@ When changing behavior:
 - Update [README.md](../README.md) for user-visible behavior.
 - Update [AGENTS.md](../AGENTS.md) if the architecture contract changed.
 - Update [docs/ARCHITECTURE.md](ARCHITECTURE.md) when module boundaries or load flow change.
+
+## Commit And Changelog Flow
+
+Use this flow for code work:
+
+1. Commit code changes first using Conventional Commits, with scope when possible.
+2. Update [CHANGELOG.md](../CHANGELOG.md) with a commit-hash section that references the code commit hash.
+3. Commit only the changelog update as a separate commit.
+
+Examples:
+
+- `fix(zsh): resolve path loader typo`
+- `docs(changelog): record fix(zsh) commit 1234abc`
