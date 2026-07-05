@@ -50,6 +50,26 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## af30cdc - 2026-07-05
+
+### Commit
+- fix(zsh): resolve proto detection path ordering
+
+### Added
+- None.
+
+### Changed
+- None.
+
+### Fixed
+- Fixed proto bootstrap detection by prepending `$HOME/.proto/bin` and `$HOME/.proto/shims` before `command -v proto` checks in [config/pre/proto.zsh](config/pre/proto.zsh).
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## 28cefc3 - 2026-07-05
 
 ### Commit
