@@ -1,7 +1,10 @@
 # Proto Config
 export PROTO_HOME="$HOME/.proto";
 export PROTO_AUTO_INSTALL=true
-local PROTO_NEOVIM_PLUGIN_URL="https://raw.githubusercontent.com/yuhua99/proto-toml-plugins/refs/heads/main/neovim/neovim.toml"
+
+# Make proto discoverable before installation checks.
+_prependPath "$PROTO_HOME/bin"
+_prependPath "$PROTO_HOME/shims"
 
 # Install Proto if it doesn't exist
 if ! command -v proto &> /dev/null; then
@@ -14,14 +17,11 @@ if ! command -v proto &> /dev/null; then
 fi
 
 if command -v proto &> /dev/null; then
-  _prependPath "$PROTO_HOME/shims"
-  _prependPath "$PROTO_HOME/bin"
-
   export __ORIG_PATH="$PATH"
 
   _proto_activate_hook() {
     trap '' SIGINT
-    output=$(proto activate zsh --export)
+    output=$(proto activate zsh --export | awk '/^(export|unset) /')
     if [ -n "$output" ]; then
       eval "$output";
     fi
@@ -39,19 +39,12 @@ if command -v proto &> /dev/null; then
   if $(shouldUpdate); then
     local DEFAULT_NODE_VERSION=${PROTO_DEFAULT_VERSION_NODE:-${PPROTO_DEFAULT_VERSION_NODE:-latest}}
     local DEFAULT_YARN_VERSION=${PROTO_DEFAULT_VERSION_YARN:-${PPROTO_DEFAULT_VERSION_YARN:-latest}}
-    local DEFAULT_NEOVIM_VERSION=${PROTO_DEFAULT_VERSION_NEOVIM:-${PPROTO_DEFAULT_VERSION_NEOVIM:-latest}}
-
-    ZDS=$0 debug "Ensuring neovim plugin is available"
-    proto plugin add neovim "$PROTO_NEOVIM_PLUGIN_URL" &> /dev/null || true
 
     ZDS=$0 debug Installing nodejs
     proto install node ${DEFAULT_NODE_VERSION}
 
     ZDS=$0 debug Installing yarn
     proto install yarn ${DEFAULT_YARN_VERSION}
-
-    ZDS=$0 debug Installing neovim
-    proto install neovim ${DEFAULT_NEOVIM_VERSION}
 
     ZDS=$0 debug Setting up proto
     proto setup
