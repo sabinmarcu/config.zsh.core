@@ -50,6 +50,30 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 28cefc3 - 2026-07-05
+
+### Commit
+- feat(zsh): split core and personal bootstrap flows
+
+### Added
+- Added split handover documentation in [REPO-SPLIT-HANDOVER.md](REPO-SPLIT-HANDOVER.md).
+- Added Alpine support implementation plan in [docs/ALPINE-SUPPORT-PLAN.md](docs/ALPINE-SUPPORT-PLAN.md).
+- Added minimal reserved user hook module in [user/init.zsh](user/init.zsh).
+
+### Changed
+- Updated install/configure bootstrap flows with configurable defaults and repository-specific clone targets in [install.zsh](install.zsh) and [configure.zsh](configure.zsh).
+- Updated Linux installer routing to support Alpine `apk` detection and install handling in [core/utils/install.zsh](core/utils/install.zsh).
+- Updated startup and split-related documentation in [README.md](README.md), [AGENTS.md](AGENTS.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), and [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md).
+
+### Fixed
+- Fixed configure flow to derive repository root from script path and run first update after setup in [configure.zsh](configure.zsh).
+
+### Removed
+- Removed personal workflow command modules from core `user/` to keep the repository overlay-safe.
+
+### Security
+- None.
+
 ## 94bf0f9 - 2026-07-05
 
 ### Commit
