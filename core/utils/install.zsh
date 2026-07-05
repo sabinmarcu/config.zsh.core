@@ -18,12 +18,22 @@ function _apt_get_install {
 }
 _cleanup _apt_get_install
 
+function _apk_install {
+  ZDS="$ds:apk" debug Installing "$@"
+  apk add --no-cache $@
+}
+_cleanup _apk_install
+
 function _rpm_ostree_install {
   ZDS="$ds:rpm-ostree" debug Installing "$@"
   rpm-ostree install $@
 }
 
 function _linux_install {
+  if command -v apk &> /dev/null; then
+    _apk_install $@
+    return 0
+  fi
   if command -v brew &> /dev/null; then
     _brew_install $@
     return 0
@@ -48,6 +58,7 @@ function omninstall {
   ZDS=$ds debug Installing "$@"
   case $ZSH_PLATFORM in
     macos*) _brew_install $@;;
+    alpine*) _apk_install $@;;
     linux*) _linux_install $@;;
     *) echo $(error "Don't know what to install this with!");;
   esac

@@ -2,6 +2,8 @@
 
 Practical instructions for AI agents making changes in this repository.
 
+This playbook applies to the core/shared repository in the split setup.
+
 ## First Principles
 
 - Keep behavior stable unless a requested change requires alteration.
@@ -16,7 +18,9 @@ Practical instructions for AI agents making changes in this repository.
 - Tool runtime and installs: [tools/essentials](../tools/essentials)
 - Plugin runtime: [tools/antidote.zsh](../tools/antidote.zsh)
 - Registry declarations: [presets](../presets)
-- User workflows and custom commands: [user](../user)
+- Overlay handoff hook only: [user/init.zsh](../user/init.zsh)
+
+Personal workflows and machine-specific command modules belong in the personal overlay repository.
 
 ## Recommended Change Patterns
 
@@ -33,11 +37,17 @@ Practical instructions for AI agents making changes in this repository.
 2. Add or edit per-tool config in [tools/essentials/config](../tools/essentials/config) if needed.
 3. Test in update mode and normal mode.
 
+Split guidance:
+
+- Keep shared defaults in core presets.
+- If behavior is personal/machine-specific, place same-path preset modules in the personal overlay repo instead of editing core.
+
 ### Modify startup internals
 
 1. Keep cleanup registration coherent (`_cleanup` for temporary helpers).
 2. Avoid new global symbols unless they are intentionally user-facing.
 3. Do not reorder global phase boundaries without explicit request.
+4. Preserve import-root semantics used by overlays (`ZSH_EXTERNAL_ROOT`, `ZSH_EXTERNAL_PATHS`, `ZSH_MODULE_ROOTS`).
 
 ## Validation Matrix
 
@@ -72,6 +82,7 @@ ZSH_DEBUG=true zsh -i -c exit
 - No machine-specific paths hard-coded in shared defaults unless already standardized.
 - No expensive network/install actions in normal startup path.
 - No regressions in update mode behavior.
+- No personal command modules committed into core.
 
 ## Documentation Expectations
 

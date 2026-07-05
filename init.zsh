@@ -34,7 +34,7 @@ _runPlugins
 _runTools
 
 import "config.post.*"
-import "user.*"
+import user
 
 ZDS=$0 debug Final Path = `echo $PATH | tr -s ':' '\n'`
 

@@ -15,6 +15,7 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 ## Documentation Index
 
 - User guide: [README.md](README.md)
+- Repo split handover: [REPO-SPLIT-HANDOVER.md](REPO-SPLIT-HANDOVER.md)
 - Architecture deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Operations and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - Tools/plugins lifecycle: [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md)
@@ -39,6 +40,18 @@ Alternative install paths:
 
 - Fresh install from repo root: [install.zsh](install.zsh)
 - Relink/reconfigure existing clone: [configure.zsh](configure.zsh)
+
+Both entrypoints are configurable at runtime:
+
+- `ZSH_INSTALL_PATH` overrides the clone destination, defaulting to `~/.config/zsh_core`
+- `ZSH_REPO_URL` overrides the repository clone URL, defaulting to `https://github.com/sabinmarcu/config.zsh.core.git`
+- `ZSH_RC` overrides the `~/.zshrc` target path
+
+Bootstrap from curl if you do not want to clone first:
+
+```zsh
+curl -fsSL https://raw.githubusercontent.com/sabinmarcu/config.zsh.core/main/install.zsh | zsh
+```
 
 ## Startup Flow
 

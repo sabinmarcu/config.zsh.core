@@ -1,6 +1,7 @@
 local unameOut="$(uname -s)"
 local machine
 case "${unameOut}" in
+    Alpine*)    machine=linux;;
     Linux*)     machine=linux;;
     Darwin*)    machine=macos;;
     CYGWIN*)    machine=cygwin;;

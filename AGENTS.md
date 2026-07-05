@@ -6,6 +6,8 @@ Guidance for AI coding agents working in this repository.
 
 This repository is a modular Zsh configuration system. The user entrypoint is [init.zsh](init.zsh), usually symlinked to `~/.zshrc`.
 
+This repository is the core/shared repo after split. It should stay reusable across machines and users.
+
 See also:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
@@ -19,6 +21,7 @@ See also:
 - Keep core mechanisms in [core](core) and avoid leaking internals into user modules.
 - Use `import` module paths (dot notation) instead of ad hoc `source` when integrating new modules.
 - Respect the existing load order: pre -> local pre -> tools -> config -> local post -> run plugins/tools -> post -> user -> cleanup.
+- Preserve overlay compatibility through `ZSH_EXTERNAL_PRE_BOOTSTRAP`, `ZSH_EXTERNAL_ROOT`, `ZSH_EXTERNAL_PATHS`, and `ZSH_MODULE_ROOTS`.
 
 ## Where Changes Belong
 
@@ -34,8 +37,15 @@ See also:
   - [tools/antidote.zsh](tools/antidote.zsh)
   - [presets/tools.zsh](presets/tools.zsh)
   - [presets/plugins.zsh](presets/plugins.zsh)
-- User-specific commands:
-  - [user](user)
+  - [presets/sesh.zsh](presets/sesh.zsh)
+  - [presets/yazi.zsh](presets/yazi.zsh)
+- Reserved overlay hook:
+  - [user/init.zsh](user/init.zsh) (keep minimal; do not add personal workflows here)
+
+Overlay note:
+
+- Core keeps shared baseline presets.
+- Personal overlays may provide same-path preset modules for intentional override or replacement.
 
 ## Coding Rules for This Repo
 
@@ -44,6 +54,7 @@ See also:
 - Prefer adding small module files and importing them, rather than bloating existing files.
 - Avoid introducing heavy runtime cost in startup path.
 - Put machine-specific/private behavior into local config loaders, not committed defaults.
+- Do not commit personal workflow scripts or machine-only command modules to this repo.
 
 ## Lifecycle and Cleanup
 
@@ -101,3 +112,4 @@ Commit format requirements:
 - Prefer fixing root causes, not masking failures.
 - Do not reorder global startup phases unless explicitly requested.
 - If adding a new tool/plugin preset, wire it through existing registries instead of hard-coding.
+- Keep core standalone-bootable even when no external overlay repo is configured.
