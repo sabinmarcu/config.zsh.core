@@ -33,6 +33,29 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 139236c - 2026-07-08
+
+### Commit
+- fix(zsh): harden bootstrap and compinit loading
+
+### Added
+- Added a bob bootstrap hook at [config/post/bob.zsh](config/post/bob.zsh).
+- Added a dedicated compinit pre-hook at [config/pre/compinit.zsh](config/pre/compinit.zsh).
+
+### Changed
+- Switched bootstrap imports to `import`-based resolution in [tools/essentials/init.zsh](tools/essentials/init.zsh) and [tools/antidote.zsh](tools/antidote.zsh).
+- Hardened wildcard resolution in [core/bootstrap/import.zsh](core/bootstrap/import.zsh) and expanded XDG defaults in [core/constants/env.zsh](core/constants/env.zsh).
+- Centralized compinit setup in [core/utils/compinit.zsh](core/utils/compinit.zsh) and [config/post/compinit.zsh](config/post/compinit.zsh).
+
+### Fixed
+- Made compinit initialization resilient when `compdef` is still unavailable during startup.
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## Unreleased
 
 ### Added
