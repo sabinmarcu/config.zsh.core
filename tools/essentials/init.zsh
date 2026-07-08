@@ -1,18 +1,18 @@
 local ds=$(debugScope $0)
 ZDS=$0 debug Determining essentials for OS="$ZSH_PLATFORM"
 
-if ESSENTIALS_PATH=$(resolve "tools.essentials.${ZSH_PLATFORM}"); then
-  ZDS=$0 debug Loading essentials from $ESSENTIALS_PATH
-  source $ESSENTIALS_PATH
+if resolve "tools.essentials.${ZSH_PLATFORM}" > /dev/null; then
+  ZDS=$0 debug Loading essentials from tools.essentials.${ZSH_PLATFORM}
+  import "tools.essentials.${ZSH_PLATFORM}"
 else
   echo $(error "Couldn't find essentials for your OS")
 fi
 
 function _runTools {
   ZDS=$ds debug Looking for tools
-  if PLUGINS_PATH=$(resolve presets.tools); then 
-    ZDS=$ds debug Loading tools from $PLUGINS_PATH
-    source $PLUGINS_PATH
+  if resolve presets.tools > /dev/null; then
+    ZDS=$ds debug Loading tools from presets.tools
+    import presets.tools
   fi
 
   ZDS=$ds debug Ensuring essential tools
@@ -24,9 +24,9 @@ function _runTools {
         omninstall $package
       fi
     fi
-    if command -v $tool &> /dev/null && config=$(resolve "tools.essentials.config.${tool}"); then
+    if command -v $tool &> /dev/null && resolve "tools.essentials.config.${tool}" > /dev/null; then
       ZDS=$ds debug "Configuring $(style_text underlined -- $tool)"
-      source $config
+      import "tools.essentials.config.${tool}"
     fi
   done
 }

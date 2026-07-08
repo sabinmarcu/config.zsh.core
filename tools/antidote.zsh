@@ -22,9 +22,9 @@ function _runPlugins {
 
   if $(shouldUpdate); then
     ZDS=$ds debug Looking for plugins
-    if PLUGINS_PATH=$(resolve presets.plugins); then 
-      ZDS=$ds debug Loading plugins from $PLUGINS_PATH
-      source $PLUGINS_PATH
+    if resolve presets.plugins > /dev/null; then
+      ZDS=$ds debug Loading plugins from presets.plugins
+      import presets.plugins
     fi
 
     if [[ ${#plugins} -eq 0 ]]; then
@@ -63,6 +63,7 @@ function _runPlugins {
 
   # Source your static plugins file.
   ZDS=$ds debug Loading Antidote Plugins
+  ensureCompinit
   source $ZSH_PLUGINS
 }
 _cleanup _runPlugins

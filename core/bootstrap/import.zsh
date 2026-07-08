@@ -13,7 +13,12 @@ function zsh_resolve {
   elif [ -f $1/init.zsh ]; then
     echo $1/init.zsh 
   elif toExpand=$(echo "$1" | grep "\*$"); then
-    for file in $~=toExpand; do 
+    local -a matches
+    matches=(${~toExpand}(N))
+    if [ ${#matches} -eq 0 ]; then
+      return 1
+    fi
+    for file in $matches; do
       echo $file
     done
   else

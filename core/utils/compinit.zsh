@@ -1,9 +1,26 @@
 ZDS=$0 debug Compinit
-autoload -Uz compinstall
 
-if [ -z $ZSH_COMPINIT_DONE ]; then
-	autoload -Uz compinit && compinit
+autoload -Uz compinstall
+autoload -Uz compinit
+
+if ! (( $+functions[compdef] )); then
+	compinit
+	if ! (( $+functions[compdef] )); then
+		ZDS=$0 debug "compinit did not define compdef; retrying with -i"
+		compinit -i
+	fi
 	autoload -U +X bashcompinit && bashcompinit
-	export ZSH_COMPINIT_DONE=true
+	if (( $+functions[compdef] )); then
+		export ZSH_COMPINIT_DONE=true
+	fi
 fi
+
+function ensureCompinit {
+	if (( $+functions[compdef] )); then
+		export ZSH_COMPINIT_DONE=true
+		return 0
+	fi
+	return 1
+}
+_cleanup ensureCompinit
 
