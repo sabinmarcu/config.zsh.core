@@ -79,6 +79,26 @@ This changelog is commit-hash based, not version based.
 
 ## Unreleased
 
+## cec7fa4 - 2026-07-26
+
+### Commit
+- fix(config): preload grok paths before compinit
+
+### Added
+- None.
+
+### Changed
+- Preloaded `~/.grok/bin` into `PATH` and `~/.grok/completions/zsh` into `fpath` in [config/pre/compinit.zsh](config/pre/compinit.zsh) when those directories exist.
+
+### Fixed
+- None.
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ### Added
 - None.
 
