@@ -1,6 +1,6 @@
 ---
 name: release-flow
-description: Execute this repository's release process with two commits: code first, then hash-based changelog update.
+description: "Execute this repository's release process with two commits: code first, then hash-based changelog update."
 whenToUse: Use when asked to "release", "ship", or "commit and update changelog" for repository changes.
 tags:
   - release
