@@ -12,6 +12,15 @@ function zsh_resolve {
     echo $1.zsh
   elif [ -f $1/init.zsh ]; then
     echo $1/init.zsh 
+  elif [ -d $1 ]; then
+    local -a matches
+    matches=($1/*.zsh(N) $1/init.zsh(N))
+    if [ ${#matches} -eq 0 ]; then
+      return 1
+    fi
+    for file in $matches; do
+      echo $file
+    done
   elif toExpand=$(echo "$1" | grep "\*$"); then
     local -a matches
     matches=(${~toExpand}(N))
