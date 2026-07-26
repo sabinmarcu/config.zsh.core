@@ -56,6 +56,27 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 3c6f4d7 - 2026-07-26
+
+### Commit
+- feat(bootstrap): support directory glob resolution in import
+
+### Added
+- `zsh_resolve` in [core/bootstrap/import.zsh](core/bootstrap/import.zsh) now falls back to globbing `*.zsh` files when a bare directory path has no `init.zsh`.
+
+### Changed
+- None.
+
+### Fixed
+- None.
+
+### Removed
+- Removed preset files: [presets/plugins.zsh](presets/plugins.zsh), [presets/sesh.zsh](presets/sesh.zsh), [presets/tools.zsh](presets/tools.zsh), [presets/yazi.zsh](presets/yazi.zsh).
+- Removed [user/init.zsh](user/init.zsh) overlay hook stub.
+
+### Security
+- None.
+
 ## Unreleased
 
 ### Added
