@@ -44,6 +44,23 @@ Use update mode when:
 - You changed [presets/tools.zsh](../presets/tools.zsh)
 - You need missing tools auto-installed
 
+## Agent Shells
+
+Shells started by AI coding agents are detected via environment markers
+(`COPILOT_AGENT`, `AI_AGENT`, `CLAUDECODE`, `CURSOR_AGENT`, ...). In those shells
+all aliases are removed and alias expansion is disabled, so tools behave as the
+agent expects (for example `cat` stays `cat` instead of resolving to `bat`).
+
+- `ZSH_AGENT_SHELL=1` is exported when the fixups are applied.
+- Force agent behaviour: `ZSH_FORCE_AGENT_SHELL=1 zsh`
+- Opt out: `ZSH_DISABLE_AGENT_SHELL=1 zsh`
+- `isAgentShell` is available at runtime for conditional configuration.
+
+Alias stripping is generic. Anything else a tool needs to change for agents
+(pagers, env vars) belongs in that tool's own config, guarded by `isAgentShell` —
+see [tools/essentials/config/bat.zsh](../tools/essentials/config/bat.zsh) and
+[tools/essentials/config/delta.zsh](../tools/essentials/config/delta.zsh).
+
 ## Debugging
 
 Enable full debug:

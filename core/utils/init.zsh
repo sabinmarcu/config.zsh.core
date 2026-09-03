@@ -3,3 +3,4 @@ import core.utils.compinit
 import core.utils.install
 import core.utils.update
 import core.utils.path
+import core.utils.agent

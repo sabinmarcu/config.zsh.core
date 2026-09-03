@@ -36,6 +36,8 @@ _runTools
 import "config.post.*"
 import user
 
+_applyAgentShellFixups
+
 ZDS=$0 debug Final Path = `echo $PATH | tr -s ':' '\n'`
 
 _cleanupImportCache
