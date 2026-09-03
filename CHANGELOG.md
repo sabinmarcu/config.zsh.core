@@ -33,6 +33,30 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 4d557df - 2026-09-03
+
+### Commit
+- feat(core): detect agent shells and neutralize aliases
+
+### Added
+- Added agent shell detection in [core/utils/agent.zsh](core/utils/agent.zsh), exposing `isAgentShell` and `_applyAgentShellFixups`.
+- Added `ZSH_FORCE_AGENT_SHELL` and `ZSH_DISABLE_AGENT_SHELL` overrides, plus an exported `ZSH_AGENT_SHELL` marker.
+- Added a vendored `bat` config at [tools/essentials/config/bat.zsh](tools/essentials/config/bat.zsh) replacing the `fdellwing/zsh-bat` plugin.
+- Added an "Agent Shells" section to [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+### Changed
+- Startup now runs `_applyAgentShellFixups` after user modules in [init.zsh](init.zsh), removing all aliases and disabling alias expansion for agent-driven shells.
+- [tools/essentials/config/delta.zsh](tools/essentials/config/delta.zsh) exports `GIT_PAGER=cat` and skips global git config writes in agent shells.
+
+### Fixed
+- Fixed agent-run commands resolving to interactive aliases and pagers (for example `cat` resolving to `bat`).
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## 139236c - 2026-07-08
 
 ### Commit
