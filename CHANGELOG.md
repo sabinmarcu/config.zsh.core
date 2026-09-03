@@ -33,6 +33,27 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 3ee3bcd - 2026-09-03
+
+### Commit
+- docs(repo): drop stale split handover and lifecycle guides
+
+### Added
+- None.
+
+### Changed
+- Pointed the README quick start at [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for lifecycle-aware tools/plugins customization.
+
+### Fixed
+- Fixed dangling documentation links in the [README.md](README.md) documentation index.
+
+### Removed
+- Removed `REPO-SPLIT-HANDOVER.md`, superseded by [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md).
+- Removed `TOOLS-PLUGINS-LIFECYCLE.md`, superseded by [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Security
+- None.
+
 ## 4d557df - 2026-09-03
 
 ### Commit
