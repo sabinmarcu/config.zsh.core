@@ -15,10 +15,8 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 ## Documentation Index
 
 - User guide: [README.md](README.md)
-- Repo split handover: [REPO-SPLIT-HANDOVER.md](REPO-SPLIT-HANDOVER.md)
 - Architecture deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Operations and troubleshooting: [docs/OPERATIONS.md](docs/OPERATIONS.md)
-- Tools/plugins lifecycle: [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md)
 - Agent guidance: [AGENTS.md](AGENTS.md)
 - Agent implementation playbook: [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
 - Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -29,7 +27,7 @@ The intended entrypoint is [init.zsh](init.zsh), symlinked to `~/.zshrc`.
 For most users, use the fully commented base example and keep setup minimal:
 
 1. Copy [examples/basic-tools-presets.example.zsh](examples/basic-tools-presets.example.zsh) to `~/.zshrc`.
-2. Use [TOOLS-PLUGINS-LIFECYCLE.md](TOOLS-PLUGINS-LIFECYCLE.md) for lifecycle-aware tools/plugins customization.
+2. Use [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for lifecycle-aware tools/plugins customization.
 3. Run first-time provisioning:
 
 ```zsh
