@@ -2,18 +2,16 @@
 
 Guidance for AI coding agents working in this repository.
 
+## 🚀 Quick Access
+[- [Core Repository Summary](.github/instructions/repo_summary.instructions.md)
+[- [AI Release Flow & "Ship It" Instructions](.github/instructions/release_flow.instructions.md)
+[- [Command Triggers](.github/instructions/triggers.instructions.md)
+
 ## Scope
 
 This repository is a modular Zsh configuration system. The user entrypoint is [init.zsh](init.zsh), usually symlinked to `~/.zshrc`.
 
 This repository is the core/shared repo after split. It should stay reusable across machines and users.
-
-See also:
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/AGENT-PLAYBOOK.md](docs/AGENT-PLAYBOOK.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [CHANGELOG.md](CHANGELOG.md)
 
 ## Architecture Contract
 
@@ -41,11 +39,6 @@ See also:
   - [presets/yazi.zsh](presets/yazi.zsh)
 - Reserved overlay hook:
   - [user/init.zsh](user/init.zsh) (keep minimal; do not add personal workflows here)
-
-Overlay note:
-
-- Core keeps shared baseline presets.
-- Personal overlays may provide same-path preset modules for intentional override or replacement.
 
 ## Coding Rules for This Repo
 
@@ -76,37 +69,24 @@ After edits:
 
 1. Syntax check changed files:
 
-```zsh
-zsh -n path/to/file.zsh
-```
+   ```zsh
+   zsh -n path/to/file.zsh
+   ```
 
 2. If many files changed, run:
 
-```zsh
-rg --files -g '*.zsh' | while read -r f; do zsh -n "$f" || echo "SYNTAX_ERROR $f"; done
-```
+   ```zsh
+   rg --files -g '*.zsh' | while read -r f; do zsh -n "$f" || echo "SYNTAX_ERROR $f"; done
+   ```
 
 3. If behavior depends on update mode, test both:
 
-```zsh
-zsh -i -c exit
-ZSH_CUSTOM_UPDATE=true zsh -i -c exit
-```
+   ```zsh
+   zsh -i -c exit
+   ZSH_CUSTOM_UPDATE=true zsh -i -c exit
+   ```
 
-## AI Release Flow
-
-For any code-change task, follow this two-commit flow:
-
-1. Commit code changes first.
-2. Update [CHANGELOG.md](CHANGELOG.md) with a section keyed by the code commit hash.
-3. Commit the changelog update as a separate commit.
-
-Commit format requirements:
-
-- Use Conventional Commits.
-- Specify a scope when possible.
-- Preferred examples: `fix(zsh): ...`, `docs(changelog): ...`, `chore(release): ...`.
-
+Follow the detailed flow in [.github/instructions/release_flow.instructions.md](release_flow.instructions.md) and [.github/instructions/triggers.instructions.md](triggers.instructions.md).
 ## Agent Notes
 
 - Prefer fixing root causes, not masking failures.

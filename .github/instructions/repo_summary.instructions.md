@@ -1,16 +1,6 @@
-# Copilot Instructions
+# Repository Summary
 
-## Repository Summary
-
-This is a modular Zsh configuration repository. The runtime entrypoint is [init.zsh](../init.zsh), intended to be symlinked to `~/.zshrc`.
-
-This repository is the core/shared layer in a split setup. Personal and machine-specific workflows should live in an external overlay repo.
-
-Additional context:
-
-- [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
-- [../docs/OPERATIONS.md](../docs/OPERATIONS.md)
-- [../docs/AGENT-PLAYBOOK.md](../docs/AGENT-PLAYBOOK.md)
+This repository is the core/shared layer in a split setup. The runtime entrypoint is [init.zsh](../init.zsh), intended to be symlinked to `~/.zshrc`.
 
 ## Implementation Expectations
 
@@ -26,9 +16,9 @@ Additional context:
 - Shell config defaults and hooks: [config](../config)
 - Tool/plugin setup: [tools](../tools)
 - Shared registries/default presets: [presets](../presets)
-- Reserved overlay hook module: [user/init.zsh](../user/init.zsh) (do not add personal command files)
+- Reserved overlay hook module: [user/init.zsh](../user/init.zsh)
 
-Split policy:
+## Split policy
 
 - Keep baseline preset definitions in core.
 - Put personal/machine-specific preset changes in the personal overlay repo.
