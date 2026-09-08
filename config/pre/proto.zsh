@@ -1,6 +1,6 @@
 # Proto Config
 export PROTO_HOME="$HOME/.proto";
-export PROTO_AUTO_INSTALL=true
+export PROTO_GLOBALS_DIR="$HOME/.proto/globals"
 
 # Make proto discoverable before installation checks.
 _prependPath "$PROTO_HOME/bin"
@@ -63,7 +63,7 @@ if ! [ -z $GOPATH ]; then
 fi
 
 # Node paths
-_prependPath "$HOME/.proto/tools/node/globals/bin"
+_prependPath "$PROTO_GLOBALS_DIR/bin"
 
 # Python (experimental)
 _updatePath "$HOME/.local/bin"
