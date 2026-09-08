@@ -365,3 +365,20 @@ This changelog is commit-hash based, not version based.
 
 ### Security
 - None.
+
+## 5fbc087 - 2026-09-08
+
+### Commit
+- chore(proto): configure global directory for npm packages
+
+### Added
+- PROTO_GLOBALS_DIR environment variable
+
+### Changed
+- Updated Node paths to include PROTO_GLOBALS_DIR/bin
+
+### Removed
+- None.
+
+### Security
+- None.
