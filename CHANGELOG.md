@@ -348,3 +348,20 @@ This changelog is commit-hash based, not version based.
 
 ### Security
 - None.
+
+## 7b09b68 - 2026-09-08
+
+### Commit
+- chore(agentic): refactor agent instructions and triggers
+
+### Added
+- Agent instruction modules (.github/instructions/*.instructions.md)
+
+### Changed
+- Updated AGENTS.md to use new instruction links
+
+### Removed
+- .github/copilot-instructions.md
+
+### Security
+- None.
