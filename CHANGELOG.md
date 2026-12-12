@@ -33,6 +33,29 @@ This changelog is commit-hash based, not version based.
 ### Security
 - None.
 
+## 48f6be951bac146fdf464d3d5ed8baaaece470ad - 2026-12-12
+
+### Commit
+- feat(tools): use apt on ARM64 Debian systems
+
+### Added
+- Exported `ZSH_ARCH` from startup architecture detection.
+
+### Changed
+- ARM64 Debian systems, including 64-bit Raspberry Pi OS, skip Linuxbrew and prefer apt-get/apt for tool installation even when Brew is available.
+- Other Debian systems retain Linuxbrew, with missing installations provisioned only in update mode.
+- Documented architecture-aware package-manager selection and native Debian package names.
+
+### Fixed
+- Recognized apt-get-only Debian systems and reused apt-get/apt selection for Linuxbrew build dependencies.
+- Preserved apt package argument boundaries and propagated installer failures.
+
+### Removed
+- None.
+
+### Security
+- None.
+
 ## 3ee3bcd - 2026-09-03
 
 ### Commit
