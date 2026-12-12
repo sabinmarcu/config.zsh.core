@@ -1,8 +1,11 @@
 ZDS=$0 debug Ensuring brew is installed
 if ! [ -e /home/linuxbrew/.linuxbrew/bin/brew ]; then 
+  if ! $(shouldUpdate); then
+    return
+  fi
   echo $(warn Brew not installed)
   # Official installation type
-  sudo apt install build-essential
+  _apt_install build-essential
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 

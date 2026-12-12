@@ -104,7 +104,9 @@ Flow:
 Implemented in [core/utils/install.zsh](../core/utils/install.zsh).
 
 - Platform router: macOS -> Homebrew, Linux -> best available package manager.
-- Linux priority: brew, rpm-ostree, apt-get, yay.
+- Architecture is detected once as `ZSH_ARCH` from `uname -m`.
+- Linux priority: apk, apt-get/apt on ARM64 (`aarch64` or `arm64`), brew, rpm-ostree, apt-get/apt, yay. Apt-get is preferred over apt when both exist; apt installer failures propagate to the caller.
+- Debian essentials detect either apt-get or apt, skip Linuxbrew on ARM64, and retain Linuxbrew elsewhere. Missing Linuxbrew is provisioned only in update mode.
 
 ## Configuration Layers
 

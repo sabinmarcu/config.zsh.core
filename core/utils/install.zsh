@@ -12,11 +12,16 @@ function _yay_install {
 }
 _cleanup _yay_install
 
-function _apt_get_install {
-  ZDS="$ds:apt-get" debug Installing "$@"
-  sudo apt-get install $@
+function _apt_install {
+  if command -v apt-get &> /dev/null; then
+    ZDS="$ds:apt-get" debug Installing "$@"
+    sudo apt-get install "$@"
+  else
+    ZDS="$ds:apt" debug Installing "$@"
+    sudo apt install "$@"
+  fi
 }
-_cleanup _apt_get_install
+_cleanup _apt_install
 
 function _apk_install {
   ZDS="$ds:apk" debug Installing "$@"
@@ -34,6 +39,11 @@ function _linux_install {
     _apk_install $@
     return 0
   fi
+  if [[ "$ZSH_ARCH" == aarch64 || "$ZSH_ARCH" == arm64 ]] &&
+      { command -v apt-get &> /dev/null || command -v apt &> /dev/null; }; then
+    _apt_install "$@"
+    return $?
+  fi
   if command -v brew &> /dev/null; then
     _brew_install $@
     return 0
@@ -42,9 +52,9 @@ function _linux_install {
     _rpm_ostree_install $@
     return 0
   fi
-  if command -v apt-get &> /dev/null; then
-    _apt_get_install $@
-    return 0
+  if command -v apt-get &> /dev/null || command -v apt &> /dev/null; then
+    _apt_install "$@"
+    return $?
   fi
   if command -v yay &> /dev/null; then
     _yay_install $@
@@ -59,7 +69,7 @@ function omninstall {
   case $ZSH_PLATFORM in
     macos*) _brew_install $@;;
     alpine*) _apk_install $@;;
-    linux*) _linux_install $@;;
+    linux*) _linux_install "$@";;
     *) echo $(error "Don't know what to install this with!");;
   esac
 }

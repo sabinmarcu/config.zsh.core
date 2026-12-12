@@ -9,3 +9,4 @@ case "${unameOut}" in
     *)          machine="UNKNOWN:${unameOut}"
 esac
 export ZSH_PLATFORM=${machine}
+export ZSH_ARCH=$(uname -m)

@@ -51,6 +51,13 @@ Bootstrap from curl if you do not want to clone first:
 curl -fsSL https://raw.githubusercontent.com/sabinmarcu/config.zsh.core/main/install.zsh | zsh
 ```
 
+## Linux Package Managers
+
+- ARM64 Debian systems (`aarch64` or `arm64`), including 64-bit Raspberry Pi OS, skip Linuxbrew setup and install tools with `apt-get`, falling back to `apt`. Apt takes precedence even when Brew is already on `PATH`.
+- Other Debian systems retain Linuxbrew/Homebrew. Missing Linuxbrew is provisioned only with `ZSH_CUSTOM_UPDATE=true`; existing installations remain available during normal startup.
+- Debian detection accepts either `apt-get` or `apt`. Package installation uses `sudo` and may prompt for authorization or confirmation.
+- Tool preset package names are passed to the selected installer unchanged; use Debian package names on apt systems (for example, `fd-find` rather than Homebrew's `fd`).
+
 ## Startup Flow
 
 The runtime load order is defined in [init.zsh](init.zsh):
